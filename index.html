@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAT - Worldwide Asia Transit Booking</title>
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --orange-gradient: linear-gradient(90deg, #d32f2f, #ff6f00);
+            --bg-light: #f4f4f4;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-light); margin: 0; padding: 0; }
+        
+        /* Header & Logo */
+        header { position: absolute; top: 20px; right: 20px; text-align: right; }
+        .logo-wat { width: 120px; height: auto; }
+
+        .container { max-width: 500px; margin: 80px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+
+        h2 { color: #333; margin-top: 0; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        
+        button { 
+            width: 100%; padding: 15px; border: none; border-radius: 8px; 
+            background: var(--orange-gradient); color: white; font-weight: bold; 
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Seat Grid */
+        .seat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .seat { padding: 10px; border: 1px solid #ccc; text-align: center; cursor: pointer; border-radius: 5px; }
+        .seat.selected { background: #ff6f00; color: white; border-color: #ff6f00; }
+
+        /* Ticket & Animation */
+        .checkmark-container { text-align: center; padding: 20px; }
+        .checkmark { width: 80px; height: 80px; border-radius: 50%; display: block; stroke-width: 2; stroke: #4bb543; stroke-miterlimit: 10; margin: 10% auto; box-shadow: inset 0px 0px 0px #4bb543; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .ticket { border: 2px dashed #333; padding: 20px; border-radius: 10px; background: #fff; position: relative; }
+        .qr-placeholder { width: 100px; height: 100px; background: #eee; margin: 10px auto; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc; }
+
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 40px #4bb543; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+
+        /* Admin UI */
+        .admin-panel { border-top: 2px solid #eee; margin-top: 20px; padding-top: 20px; }
+        .flight-list-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Simulasi Logo WAT -->
+        <div style="font-weight: bold; font-size: 24px; color: #d32f2f;">WAT</div>
+        <div style="font-size: 10px; letter-spacing: 1px;">WORLDWIDE ASIA TRANSIT</div>
+    </header>
+
+    <!-- 1. LOGIN / NAMA -->
+    <div id="step-login" class="container">
+        <h2>Selamat Datang di WAT</h2>
+        <p>Masukkan Nama Anda:</p>
+        <input type="text" id="username" placeholder="Nama Lengkap...">
+        <button onclick="checkLogin()">Masuk</button>
+    </div>
+
+    <!-- 2. PILIH RUTE -->
+    <div id="step-route" class="container hidden">
+        <h2>Halo, <span id="display-name"></span></h2>
+        <p>Pilih Rute Penerbangan:</p>
+        <label>Dari:</label>
+        <select id="route-from">
+            <option value="Jakarta">Jakarta (CGK)</option>
+            <option value="Singapura">Singapura (SIN)</option>
+        </select>
+        <label>Ke:</label>
+        <select id="route-to">
+            <option value="Tokyo">Tokyo (HND)</option>
+            <option value="Seoul">Seoul (ICN)</option>
+            <option value="Sydney">Sydney (SYD)</option>
+        </select>
+        <button onclick="searchFlight()">Cari Penerbangan</button>
+    </div>
+
+    <!-- 3. HASIL PENCARIAN -->
+    <div id="step-flights" class="container hidden">
+        <h2>Penerbangan Tersedia</h2>
+        <div id="flight-results"></div>
+        <button onclick="goToSeats()">Pilih & Lanjutkan</button>
+    </div>
+
+    <!-- 4. PILIH SEAT -->
+    <div id="step-seats" class="container hidden">
+        <h2>Pilih Kursi</h2>
+        <div class="seat-grid" id="seat-container"></div>
+        <button onclick="goToClass()">Selesai Pilih Kursi</button>
+    </div>
+
+    <!-- 5. PILIH CLASS -->
+    <div id="step-class" class="container hidden">
+        <h2>Pilih Kelas</h2>
+        <select id="class-select" onchange="updateTotal()">
+            <option value="Economy">Economy</option>
+            <option value="Premium Economy">Premium Economy</option>
+            <option value="Business">Business</option>
+            <option value="First Class">First Class</option>
+        </select>
+        <h3 id="total-price">Total: Rp 0</h3>
+        <button onclick="goToPayment()">Lanjut ke Pembayaran</button>
+    </div>
+
+    <!-- 6. PEMBAYARAN -->
+    <div id="step-payment" class="container hidden">
+        <h2>Pembayaran</h2>
+        <select id="payment-method" onchange="toggleCardInput()">
+            <option value="Mandiri">Bank Mandiri</option>
+            <option value="BRI">Bank BRI</option>
+            <option value="QRIS">QRIS (Otomatis)</option>
+            <option value="COD">Bayar di Tempat</option>
+            <option value="PayPal">PayPal (International)</option>
+            <option value="Stripe">Stripe (International)</option>
+        </select>
+        <div id="card-input-section">
+            <input type="text" id="card-number" placeholder="Masukkan Nomor Kartu (Contoh: 4111 XXXX)">
+        </div>
+        <button onclick="processPayment()">Bayar Sekarang</button>
+    </div>
+
+    <!-- 7. ANIMASI SUKSES -->
+    <div id="step-success" class="container hidden">
+        <div class="checkmark-container">
+            <svg class="checkmark" xmlns="http://w3.org" viewBox="0 0 52 52">
+                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#fff" stroke-width="4"/>
+            </svg>
+            <h2>Terima Kasih Telah Memesan!</h2>
+            <button onclick="showTicket()">Lihat Tiket</button>
+        </div>
+    </div>
+
+    <!-- 8. TIKET AKHIR -->
+    <div id="step-ticket" class="container hidden">
+        <div class="ticket">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #ccc; padding-bottom:10px;">
+                <span style="font-weight:bold; color:var(--primary-red)">WAT TICKET</span>
+                <span id="ticket-date"></span>
+            </div>
+            <div style="margin: 20px 0;">
+                <p><strong>Nama:</strong> <span id="t-name"></span></p>
+                <p><strong>Rute:</strong> <span id="t-route"></span></p>
+                <p><strong>Kursi:</strong> <span id="t-seat"></span> | <strong>Kelas:</strong> <span id="t-class"></span></p>
+                <p><strong>Waktu:</strong> 09:00 WIB</p>
+            </div>
+            <div class="qr-placeholder">
+                <div style="text-align:center; font-size:10px;">[QR CODE]<br>SCAN ME</div>
+            </div>
+        </div>
+        <button onclick="location.reload()">Pesan Lagi</button>
+    </div>
+
+    <!-- 9. ADMIN PANEL -->
+    <div id="step-admin" class="container hidden">
+        <h2>Admin Control Panel</h2>
+        <div class="admin-panel">
+            <h4>Atur Harga Kelas (Rp)</h4>
+            <input type="number" id="price-econ" placeholder="Economy Price" value="1200000">
+            <input type="number" id="price-bus" placeholder="Business Price" value="5000000">
+            
+            <h4>Tambah Penerbangan</h4>
+            <input type="text" id="new-from" placeholder="Dari mana?">
+            <input type="text" id="new-to" placeholder="Ke mana?">
+            <button onclick="addFlightAdmin()">Tambah Jalur</button>
+        </div>
+        <div id="admin-flight-list"></div>
+        <button style="background:gray" onclick="location.reload()">Keluar Admin</button>
+    </div>
+
+    <script>
+        let userData = {
+            name: "",
+            from: "",
+            to: "",
+            seat: "",
+            class: "",
+            price: 0
+        };
+
+        // Database Sederhana
+        let classPrices = { "Economy": 1200000, "Premium Economy": 2500000, "Business": 6000000, "First Class": 15000000 };
+        let flights = [
+            { from: "Jakarta", to: "Tokyo" },
+            { from: "Jakarta", to: "Singapore" },
+            { from: "Singapore", to: "Sydney" }
+        ];
+
+        function showStep(stepId) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(stepId).classList.remove('hidden');
+        }
+
+        function checkLogin() {
+            const name = document.getElementById('username').value;
+            if (!name) return alert("Masukkan nama!");
+            
+            userData.name = name;
+            if (name.toLowerCase() === "admin") {
+                showStep('step-admin');
+                renderAdminFlights();
+            } else {
+                document.getElementById('display-name').innerText = name;
+                showStep('step-route');
+            }
+        }
+
+        function searchFlight() {
+            const from = document.getElementById('route-from').value;
+            const to = document.getElementById('route-to').value;
+            userData.from = from;
+            userData.to = to;
+
+            const resultsDiv = document.getElementById('flight-results');
+            resultsDiv.innerHTML = `<div style="padding:15px; border:1px solid orange; border-radius:8px;">
+                ✈️ WAT-202: ${from} ke ${to} <br> Tersedia Hari Ini
+            </div>`;
+            showStep('step-flights');
+        }
+
+        function goToSeats() {
+            const container = document.getElementById('seat-container');
+            container.innerHTML = "";
+            for (let i = 1; i <= 12; i++) {
+                const s = document.createElement('div');
+                s.className = "seat";
+                s.innerText = "S" + i;
+                s.onclick = function() {
+                    document.querySelectorAll('.seat').forEach(x => x.classList.remove('selected'));
+                    s.classList.add('selected');
+                    userData.seat = s.innerText;
+                };
+                container.appendChild(s);
+            }
+            showStep('step-seats');
+        }
+
+        function goToClass() {
+            if (!userData.seat) return alert("Pilih kursi dulu!");
+            updateTotal();
+            showStep('step-class');
+        }
+
+        function updateTotal() {
+            const cls = document.getElementById('class-select').value;
+            userData.class = cls;
+            userData.price = classPrices[cls] || 1000000;
+            document.getElementById('total-price').innerText = "Total: Rp " + userData.price.toLocaleString();
+        }
+
+        function goToPayment() {
+            showStep('step-payment');
+        }
+
+        function toggleCardInput() {
+            const method = document.getElementById('payment-method').value;
+            const cardInp = document.getElementById('card-input-section');
+            if (method === "QRIS" || method === "COD") {
+                cardInp.classList.add('hidden');
+            } else {
+                cardInp.classList.remove('hidden');
+            }
+        }
+
+        function processPayment() {
+            const method = document.getElementById('payment-method').value;
+            const cardNum = document.getElementById('card-number').value;
+
+            if (method !== "QRIS" && method !== "COD" && !cardNum) {
+                return alert("Masukkan nomor kartu!");
+            }
+            showStep('step-success');
+        }
+
+        function showTicket() {
+            document.getElementById('t-name').innerText = userData.name;
+            document.getElementById('t-route').innerText = `${userData.from} -> ${userData.to}`;
+            document.getElementById('t-seat').innerText = userData.seat;
+            document.getElementById('t-class').innerText = userData.class;
+            document.getElementById('ticket-date').innerText = new Date().toLocaleDateString();
+            showStep('step-ticket');
+        }
+
+        // Admin Functions
+        function addFlightAdmin() {
+            const f = document.getElementById('new-from').value;
+            const t = document.getElementById('new-to').value;
+            if (f && t) {
+                flights.push({ from: f, to: t });
+                renderAdminFlights();
+                alert("Penerbangan ditambahkan!");
+            }
+        }
+
+        function renderAdminFlights() {
+            const list = document.getElementById('admin-flight-list');
+            list.innerHTML = "<h4>Daftar Penerbangan Aktif:</h4>";
+            flights.forEach(fl => {
+                list.innerHTML += `<div class="flight-list-item">${fl.from} ke ${fl.to} <span>Aktif</span></div>`;
+            });
+        }
+    </script>
+</body>
+</html>
