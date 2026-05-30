@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAT – Worldwide Asia Transit | Book Your Flight</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5500;
+    --red: #CC0000;
+    --gold: #FFB347;
+    --dark: #0a0a0f;
+    --darker: #060609;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,100,0,0.2);
+    --text: #f0ece8;
+    --muted: #9a8f85;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--darker);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ───── BACKGROUND ───── */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(204,0,0,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 80%, rgba(255,85,0,0.10) 0%, transparent 60%),
+      #060609;
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,85,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,85,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(6,6,9,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav-logo .brand {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, #FF5500, #CC0000);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  .nav-logo .tagline { font-size: 10px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; }
+  .wing-icon { font-size: 32px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: linear-gradient(135deg, #FF5500, #CC0000);
+    color: #fff; border: none; padding: 10px 24px; border-radius: 6px;
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ───── HERO ───── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 24px 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,85,0,0.1); border: 1px solid rgba(255,85,0,0.3);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700; line-height: 0.9;
+    text-align: center; margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, #FF5500, #FFB347);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--muted); text-align: center;
+    max-width: 500px; line-height: 1.6; margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ───── BOOKING CARD ───── */
+  .booking-card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 940px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(20px);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 4px; margin-bottom: 32px;
+    background: rgba(0,0,0,0.3); border-radius: 10px; padding: 4px;
+    width: fit-content;
+  }
+  .tab {
+    padding: 10px 22px; border-radius: 8px; border: none;
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; color: var(--muted); background: transparent;
+    transition: all 0.25s; display: flex; align-items: center; gap: 8px;
+  }
+  .tab.active { background: linear-gradient(135deg, #FF5500, #CC0000); color: #fff; }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* Trip type */
+  .trip-type { display: flex; gap: 20px; margin-bottom: 28px; }
+  .radio-opt { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--muted); }
+  .radio-opt input { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(255,85,0,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .radio-dot::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); display: none;
+  }
+  .radio-opt input:checked ~ .radio-dot { border-color: var(--orange); }
+  .radio-opt input:checked ~ .radio-dot::after { display: block; }
+  .radio-opt input:checked ~ span { color: var(--text); }
+
+  /* Form grid */
+  .form-row { display: grid; gap: 16px; margin-bottom: 16px; }
+  .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .form-row.cols-route { grid-template-columns: 1fr 48px 1fr; align-items: end; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted); font-weight: 600;
+  }
+  .field input, .field select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,100,0,0.15);
+    border-radius: 10px; padding: 14px 16px;
+    color: var(--text); font-family: 'Outfit', sans-serif; font-size: 15px;
+    outline: none; transition: border-color 0.2s, background 0.2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--orange);
+    background: rgba(255,85,0,0.05);
+  }
+  .field input::placeholder { color: var(--muted); }
+  .field select option { background: #1a1a1a; color: var(--text); }
+
+  .swap-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,85,0,0.1); border: 1px solid rgba(255,85,0,0.3);
+    color: var(--orange); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; align-self: flex-end; margin-bottom: 0;
+  }
+  .swap-btn:hover { background: var(--orange); color: #fff; transform: rotate(180deg); }
+
+  /* Pax counter */
+  .pax-row { display: flex; flex-direction: column; gap: 8px; }
+  .pax-ctrl { display: flex; align-items: center; justify-content: space-between; }
+  .pax-ctrl span { font-size: 13px; color: var(--muted); }
+  .counter { display: flex; align-items: center; gap: 12px; }
+  .counter button {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,85,0,0.1); border: 1px solid rgba(255,85,0,0.3);
+    color: var(--orange); font-size: 18px; cursor: pointer; line-height: 1;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .counter button:hover { background: var(--orange); color: #fff; }
+  .counter .num { width: 28px; text-align: center; font-size: 16px; font-weight: 600; }
+
+  /* Class select */
+  .class-opts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .class-opt {
+    padding: 10px 8px; border-radius: 8px; border: 1px solid rgba(255,100,0,0.15);
+    background: transparent; color: var(--muted); font-family: 'Outfit', sans-serif;
+    font-size: 13px; cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .class-opt.active { border-color: var(--orange); background: rgba(255,85,0,0.1); color: var(--text); }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* Search btn */
+  .search-btn {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, #FF5500 0%, #CC0000 100%);
+    border: none; border-radius: 12px; color: #fff;
+    font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s; position: relative; overflow: hidden;
+    margin-top: 8px;
+  }
+  .search-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FF7733, #FF2200);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .search-btn:hover::before { opacity: 1; }
+  .search-btn span { position: relative; z-index: 1; }
+
+  /* ───── STEPS / PAGES ───── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Flight Results */
+  .results-section {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    padding: 100px 24px 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section-header { margin-bottom: 24px; }
+  .section-header h2 { font-family: 'Rajdhani', sans-serif; font-size: 36px; font-weight: 700; }
+  .section-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .flight-card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 16px;
+    cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .flight-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, #FF5500, #CC0000);
+    transform: scaleY(0); transition: transform 0.3s;
+  }
+  .flight-card:hover { border-color: rgba(255,85,0,0.4); background: rgba(255,85,0,0.05); }
+  .flight-card:hover::before { transform: scaleY(1); }
+  .flight-card.selected { border-color: var(--orange); background: rgba(255,85,0,0.08); }
+  .flight-card.selected::before { transform: scaleY(1); }
+
+  .flight-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .airline-info { display: flex; align-items: center; gap: 12px; }
+  .airline-dot {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, #FF5500, #CC0000);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .flight-num { font-size: 13px; color: var(--muted); }
+
+  .flight-route { display: flex; align-items: center; gap: 20px; flex: 1; justify-content: center; }
+  .route-city { text-align: center; }
+  .route-city .time { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; }
+  .route-city .code { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+  .route-line {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .route-line .duration { font-size: 11px; color: var(--muted); }
+  .route-line .line {
+    width: 100%; height: 1px; background: linear-gradient(90deg, #FF5500, transparent, #CC0000);
+    position: relative;
+  }
+  .route-line .line::after {
+    content: '✈'; position: absolute; right: -6px; top: -10px;
+    color: var(--orange); font-size: 16px;
+  }
+  .route-line .stop { font-size: 11px; color: var(--gold); }
+
+  .flight-price { text-align: right; }
+  .flight-price .amount {
+    font-family: 'Rajdhani', sans-serif; font-size: 30px; font-weight: 700;
+    background: linear-gradient(135deg, #FF5500, #FFB347);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .flight-price .per { font-size: 11px; color: var(--muted); }
+  .flight-price .seat { font-size: 12px; color: #FF5500; margin-top: 4px; }
+
+  .flight-tags { display: flex; gap: 8px; margin-top: 12px; }
+  .tag {
+    padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 500;
+    border: 1px solid; letter-spacing: 0.5px;
+  }
+  .tag.free-bag { color: #4ade80; border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.05); }
+  .tag.meal { color: #fb923c; border-color: rgba(251,146,60,0.3); background: rgba(251,146,60,0.05); }
+  .tag.refund { color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.05); }
+  .tag.wifi { color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.05); }
+  .tag.direct { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.05); }
+
+  /* Seat Map */
+  .seat-section {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    padding: 100px 24px 60px;
+  }
+  .seat-legend { display: flex; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .legend-box {
+    width: 24px; height: 24px; border-radius: 4px;
+  }
+  .lb-avail { background: rgba(255,85,0,0.2); border: 1px solid rgba(255,85,0,0.5); }
+  .lb-taken { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .lb-sel { background: linear-gradient(135deg, #FF5500, #CC0000); }
+  .lb-biz { background: rgba(255,179,71,0.2); border: 1px solid rgba(255,179,71,0.5); }
+
+  .cabin-label {
+    font-family: 'Rajdhani', sans-serif; font-size: 14px; letter-spacing: 2px;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 12px;
+    padding: 8px 16px; background: rgba(255,85,0,0.08);
+    border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0;
+    display: inline-block;
+  }
+
+  .seat-plane {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px; max-width: 600px; margin: 0 auto 24px;
+    position: relative;
+  }
+  .plane-nose {
+    width: 80px; height: 40px; background: rgba(255,85,0,0.1);
+    border: 1px solid var(--border); border-radius: 50px 50px 0 0;
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .seat-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 6px; }
+  .row-num { width: 24px; text-align: center; font-size: 11px; color: var(--muted); }
+  .aisle { width: 24px; }
+  .seat {
+    width: 36px; height: 36px; border-radius: 6px 6px 8px 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    position: relative;
+  }
+  .seat.avail {
+    background: rgba(255,85,0,0.12); border: 1px solid rgba(255,85,0,0.35); color: var(--orange);
+  }
+  .seat.avail:hover { background: rgba(255,85,0,0.25); transform: scale(1.1); }
+  .seat.taken {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.15); cursor: not-allowed;
+  }
+  .seat.selected { background: linear-gradient(135deg, #FF5500, #CC0000); border: none; color: #fff; transform: scale(1.05); }
+  .seat.biz.avail { background: rgba(255,179,71,0.12); border-color: rgba(255,179,71,0.35); color: var(--gold); }
+  .seat.biz.selected { background: linear-gradient(135deg, #FFB347, #FF8C00); }
+  .seat-letters { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; padding-left: 30px; }
+  .seat-letter { width: 36px; text-align: center; font-size: 10px; color: var(--muted); }
+
+  /* Summary */
+  .summary-section {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    padding: 100px 24px 60px;
+  }
+  .summary-grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
+  .summary-card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+  }
+  .summary-title {
+    font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .summary-title .icon {
+    width: 32px; height: 32px; background: rgba(255,85,0,0.1);
+    border: 1px solid rgba(255,85,0,0.3); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { font-size: 13px; color: var(--muted); }
+  .info-row .value { font-size: 14px; font-weight: 500; }
+  .price-breakdown .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; margin-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .price-breakdown .total-row .label { font-weight: 600; font-size: 15px; }
+  .price-breakdown .total-row .value {
+    font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, #FF5500, #FFB347);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* Add-ons */
+  .addons { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .addon-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,100,0,0.1); border-radius: 10px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .addon-item:hover { border-color: rgba(255,85,0,0.3); }
+  .addon-item.checked { border-color: var(--orange); background: rgba(255,85,0,0.06); }
+  .addon-left { display: flex; align-items: center; gap: 12px; }
+  .addon-emoji { font-size: 20px; }
+  .addon-name { font-size: 14px; font-weight: 500; }
+  .addon-desc { font-size: 12px; color: var(--muted); }
+  .addon-price { font-size: 14px; font-weight: 600; color: var(--orange); }
+  .addon-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid rgba(255,85,0,0.3); display: flex; align-items: center;
+    justify-content: center; font-size: 10px; color: transparent;
+    transition: all 0.2s;
+  }
+  .addon-item.checked .addon-check { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+  /* Pay button */
+  .pay-btn {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, #FF5500, #CC0000);
+    border: none; border-radius: 12px; color: #fff;
+    font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer; transition: all 0.3s;
+  }
+  .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,85,0,0.3); }
+
+  /* ───── SUCCESS / TICKET ───── */
+  .success-page {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(6,6,9,0.97);
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; padding: 24px;
+    animation: none;
+  }
+  .success-page.show { display: flex; }
+
+  /* Checkmark */
+  .check-wrap {
+    position: relative; margin-bottom: 40px;
+  }
+  .check-circle {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF5500, #CC0000);
+    display: flex; align-items: center; justify-content: center;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .check-svg { width: 50px; height: 50px; }
+  .check-path {
+    stroke: #fff; stroke-width: 4; fill: none;
+    stroke-dasharray: 60; stroke-dashoffset: 60;
+    animation: drawCheck 0.5s 0.4s ease forwards;
+  }
+  @keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+  .ring {
+    position: absolute; inset: -12px; border-radius: 50%;
+    border: 2px solid rgba(255,85,0,0.4);
+    animation: ringPulse 1.5s 0.5s ease-out infinite;
+  }
+  .ring2 {
+    position: absolute; inset: -24px; border-radius: 50%;
+    border: 1px solid rgba(255,85,0,0.2);
+    animation: ringPulse 1.5s 0.7s ease-out infinite;
+  }
+  @keyframes ringPulse {
+    0%   { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  .success-title {
+    font-family: 'Rajdhani', sans-serif; font-size: 42px; font-weight: 700;
+    background: linear-gradient(135deg, #FF5500, #FFB347);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px; text-align: center;
+    animation: fadeUp 0.5s 0.6s ease both; opacity: 0;
+  }
+  .success-sub {
+    color: var(--muted); font-size: 16px; text-align: center; margin-bottom: 40px;
+    animation: fadeUp 0.5s 0.7s ease both; opacity: 0;
+  }
+
+  /* Ticket */
+  .ticket {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    width: 100%; max-width: 560px; position: relative;
+    box-shadow: 0 40px 100px rgba(255,85,0,0.25);
+    animation: fadeUp 0.6s 0.8s ease both; opacity: 0;
+  }
+  .ticket-header {
+    background: linear-gradient(135deg, #FF5500 0%, #CC0000 100%);
+    padding: 24px 32px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .ticket-header .airline { color: #fff; }
+  .ticket-header .airline .name {
+    font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px;
+  }
+  .ticket-header .airline .full { font-size: 11px; opacity: 0.8; letter-spacing: 1px; }
+  .ticket-logo { font-size: 40px; }
+  .ticket-body { padding: 28px 32px; color: #1a1a1a; }
+  .ticket-route {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
+  }
+  .t-city .code {
+    font-family: 'Rajdhani', sans-serif; font-size: 40px; font-weight: 700;
+    color: #1a1a1a; line-height: 1;
+  }
+  .t-city .name { font-size: 12px; color: #888; }
+  .t-middle { text-align: center; flex: 1; padding: 0 16px; }
+  .t-middle .plane { font-size: 28px; display: block; margin-bottom: 4px; }
+  .t-middle .duration { font-size: 12px; color: #888; }
+  .t-middle .line-ticket {
+    height: 1px; background: linear-gradient(90deg, #FF5500, #CC0000);
+    margin: 6px 0;
+  }
+  .ticket-info {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px;
+  }
+  .t-info-item .t-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; }
+  .t-info-item .t-value { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-top: 2px; }
+  .ticket-cut {
+    display: flex; align-items: center; margin: 0 -32px;
+  }
+  .cut-circle { width: 24px; height: 24px; border-radius: 50%; background: #f5f5f5; }
+  .cut-line { flex: 1; border-top: 2px dashed #ddd; }
+  .ticket-footer { padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .barcode {
+    display: flex; gap: 2px; align-items: flex-end;
+  }
+  .bar {
+    width: 3px; background: #1a1a1a; border-radius: 1px;
+  }
+  .booking-ref { text-align: right; }
+  .booking-ref .ref-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+  .booking-ref .ref-num {
+    font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: #FF5500;
+  }
+
+  /* confetti */
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 300; overflow: hidden; }
+  .conf {
+    position: absolute; top: -20px; width: 10px; height: 10px; opacity: 0;
+    animation: confFall linear both;
+    border-radius: 2px;
+  }
+  @keyframes confFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+  }
+
+  /* Back btn */
+  .back-btn {
+    display: flex; align-items: center; gap: 8px; background: transparent; border: none;
+    color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 14px;
+    cursor: pointer; margin-bottom: 24px; transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--orange); }
+
+  .book-again-btn {
+    margin-top: 24px; padding: 14px 40px;
+    background: transparent; border: 1px solid rgba(255,85,0,0.4);
+    border-radius: 10px; color: var(--orange);
+    font-family: 'Outfit', sans-serif; font-size: 15px; cursor: pointer;
+    transition: all 0.2s; animation: fadeUp 0.5s 1s ease both; opacity: 0;
+  }
+  .book-again-btn:hover { background: rgba(255,85,0,0.1); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,85,0,0.3); border-radius: 2px; }
+
+  /* Route display */
+  .current-route-bar {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+    background: rgba(255,85,0,0.06); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 24px;
+  }
+  .crb-city { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; }
+  .crb-sep { color: var(--orange); font-size: 20px; }
+  .crb-detail { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .booking-card { padding: 20px; }
+    .form-row.cols-2, .form-row.cols-3, .form-row.cols-4, .form-row.cols-route { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .ticket-info { grid-template-columns: repeat(2,1fr); }
+    .swap-btn { display: none; }
+    .hero h1 { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div>
+      <div class="brand">WAT ✈</div>
+      <div class="tagline">Worldwide Asia Transit</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#">Jadwal</a>
+    <a href="#">Destinasi</a>
+    <a href="#">Promo</a>
+    <a href="#">Check-in</a>
+    <a href="#">Tentang WAT</a>
+  </div>
+  <button class="nav-cta">Masuk</button>
+</nav>
+
+<!-- ===== PAGE 1: SEARCH ===== -->
+<div id="page-search" class="page active">
+  <section class="hero">
+    <div class="hero-badge">✦ Premium Asian Carrier ✦</div>
+    <h1>Terbang Bersama<br><span>Worldwide Asia</span></h1>
+    <p class="hero-sub">Nikmati pengalaman penerbangan kelas dunia ke lebih dari 80 destinasi di Asia dan beyond.</p>
+
+    <div class="booking-card">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active">✈ Penerbangan</button>
+        <button class="tab">🏨 Hotel + Flight</button>
+        <button class="tab">🎯 Promo Spesial</button>
+      </div>
+
+      <!-- Trip type -->
+      <div class="trip-type">
+        <label class="radio-opt">
+          <input type="radio" name="trip" value="roundtrip" checked onchange="tripChange(this)">
+          <div class="radio-dot"></div>
+          <span>Pulang Pergi</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="trip" value="oneway" onchange="tripChange(this)">
+          <div class="radio-dot"></div>
+          <span>Sekali Jalan</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="trip" value="multi" onchange="tripChange(this)">
+          <div class="radio-dot"></div>
+          <span>Multi-Kota</span>
+        </label>
+      </div>
+
+      <!-- Route -->
+      <div class="form-row cols-route">
+        <div class="field">
+          <label>🛫 Dari</label>
+          <select id="fromCity">
+            <option value="CGK">Jakarta (CGK) – Soekarno-Hatta</option>
+            <option value="SUB">Surabaya (SUB) – Juanda</option>
+            <option value="DPS">Bali (DPS) – Ngurah Rai</option>
+            <option value="MES">Medan (MES) – Kualanamu</option>
+            <option value="SIN">Singapore (SIN) – Changi</option>
+            <option value="KUL">Kuala Lumpur (KUL) – KLIA</option>
+            <option value="BKK">Bangkok (BKK) – Suvarnabhumi</option>
+            <option value="HKG">Hong Kong (HKG)</option>
+            <option value="ICN">Seoul (ICN) – Incheon</option>
+            <option value="NRT">Tokyo (NRT) – Narita</option>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapCities()" title="Tukar">⇄</button>
+        <div class="field">
+          <label>🛬 Ke</label>
+          <select id="toCity">
+            <option value="SIN">Singapore (SIN) – Changi</option>
+            <option value="CGK">Jakarta (CGK) – Soekarno-Hatta</option>
+            <option value="KUL">Kuala Lumpur (KUL) – KLIA</option>
+            <option value="BKK">Bangkok (BKK) – Suvarnabhumi</option>
+            <option value="HKG">Hong Kong (HKG)</option>
+            <option value="ICN">Seoul (ICN) – Incheon</option>
+            <option value="NRT">Tokyo (NRT) – Narita</option>
+            <option value="DPS">Bali (DPS) – Ngurah Rai</option>
+            <option value="SUB">Surabaya (SUB) – Juanda</option>
+            <option value="MES">Medan (MES) – Kualanamu</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="form-row cols-2" id="dateRow">
+        <div class="field">
+          <label>📅 Tanggal Berangkat</label>
+          <input type="date" id="depDate">
+        </div>
+        <div class="field" id="retDateField">
+          <label>📅 Tanggal Kembali</label>
+          <input type="date" id="retDate">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Passengers + Class -->
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>👥 Penumpang</label>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div class="pax-ctrl">
+              <span>✈ Dewasa (12+)</span>
+              <div class="counter">
+                <button onclick="changePax('adult',-1)">−</button>
+                <span class="num" id="adultNum">1</span>
+                <button onclick="changePax('adult',1)">+</button>
+              </div>
+            </div>
+            <div class="pax-ctrl">
+              <span>🧒 Anak (2–11)</span>
+              <div class="counter">
+                <button onclick="changePax('child',-1)">−</button>
+                <span class="num" id="childNum">0</span>
+                <button onclick="changePax('child',1)">+</button>
+              </div>
+            </div>
+            <div class="pax-ctrl">
+              <span>👶 Bayi (&lt;2)</span>
+              <div class="counter">
+                <button onclick="changePax('infant',-1)">−</button>
+                <span class="num" id="infantNum">0</span>
+                <button onclick="changePax('infant',1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>💺 Kelas Penerbangan</label>
+          <div class="class-opts" style="margin-top:4px">
+            <button class="class-opt active" onclick="selectClass(this,'Ekonomi')">🪑 Ekonomi</button>
+            <button class="class-opt" onclick="selectClass(this,'Premium Ekonomi')">⭐ Prem. Eko</button>
+            <button class="class-opt" onclick="selectClass(this,'Bisnis')">💼 Bisnis</button>
+          </div>
+          <div style="margin-top:12px">
+            <label style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase">Preferensi</label>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <label class="radio-opt"><input type="checkbox" id="prefDirect"><div class="radio-dot" style="border-radius:4px"></div><span>Hanya Penerbangan Langsung</span></label>
+              <label class="radio-opt"><input type="checkbox" id="prefBag"><div class="radio-dot" style="border-radius:4px"></div><span>Sudah Termasuk Bagasi</span></label>
+              <label class="radio-opt"><input type="checkbox" id="prefRefund"><div class="radio-dot" style="border-radius:4px"></div><span>Dapat Di-Refund</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="search-btn" onclick="searchFlights()">
+        <span>🔍 CARI PENERBANGAN</span>
+      </button>
+    </div>
+
+    <!-- Quick links -->
+    <div style="display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.6s 0.5s ease both;opacity:0">
+      <div style="padding:12px 20px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);cursor:pointer">🔥 Promo Jakarta–Singapura</div>
+      <div style="padding:12px 20px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);cursor:pointer">✨ Sale Bali–Tokyo</div>
+      <div style="padding:12px 20px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);cursor:pointer">🌏 Rute Baru Seoul</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE 2: FLIGHT RESULTS ===== -->
+<div id="page-results" class="page">
+  <div class="results-section">
+    <button class="back-btn" onclick="goPage('search')">← Ubah Pencarian</button>
+    <div class="current-route-bar">
+      <span class="crb-city" id="rFrom">CGK</span>
+      <span class="crb-sep">→</span>
+      <span class="crb-city" id="rTo">SIN</span>
+      <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end">
+        <span class="crb-detail" id="rDate">Sabtu, 30 Mei 2026</span>
+        <span class="crb-detail" id="rPax">1 Dewasa · Ekonomi</span>
+      </div>
+    </div>
+    <div class="section-header">
+      <h2>Pilih Penerbangan</h2>
+      <p id="resultCount">Menampilkan 5 penerbangan tersedia</p>
+    </div>
+    <div id="flightList"></div>
+    <button class="search-btn" onclick="goPage('seats')" id="continueBtn" style="display:none">
+      <span>PILIH KURSI →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: SEAT MAP ===== -->
+<div id="page-seats" class="page">
+  <div class="seat-section">
+    <button class="back-btn" onclick="goPage('results')">← Kembali ke Penerbangan</button>
+    <div class="section-header">
+      <h2>Pilih Kursi Anda</h2>
+      <p id="seatSubtitle">WAT 201 · CGK → SIN · Airbus A321neo</p>
+    </div>
+    <div class="seat-legend">
+      <div class="legend-item"><div class="legend-box lb-avail"></div>Tersedia</div>
+      <div class="legend-item"><div class="legend-box lb-taken"></div>Terisi</div>
+      <div class="legend-item"><div class="legend-box lb-sel"></div>Dipilih</div>
+      <div class="legend-item"><div class="legend-box lb-biz"></div>Bisnis</div>
+    </div>
+    <div class="seat-plane" id="seatMap"></div>
+    <div style="margin-top:16px;padding:16px 20px;background:rgba(255,85,0,0.06);border:1px solid rgba(255,85,0,0.2);border-radius:12px">
+      <span style="font-size:14px;color:var(--muted)">Kursi Terpilih: </span>
+      <span style="font-size:15px;font-weight:600;color:var(--orange)" id="selectedSeatDisplay">Belum dipilih</span>
+    </div>
+    <button class="search-btn" onclick="goSummary()" style="margin-top:24px">
+      <span>LANJUT KE RINGKASAN →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: SUMMARY + ADDONS ===== -->
+<div id="page-summary" class="page">
+  <div class="summary-section">
+    <button class="back-btn" onclick="goPage('seats')">← Ubah Kursi</button>
+    <div class="section-header">
+      <h2>Ringkasan Pesanan</h2>
+      <p>Cek detail perjalanan dan tambah layanan ekstra</p>
+    </div>
+    <div class="summary-grid">
+      <div>
+        <!-- Flight Detail -->
+        <div class="summary-card" style="margin-bottom:20px">
+          <div class="summary-title"><div class="icon">✈</div>Detail Penerbangan</div>
+          <div class="info-row"><span class="label">Rute</span><span class="value" id="sRute">CGK → SIN</span></div>
+          <div class="info-row"><span class="label">Tanggal</span><span class="value" id="sDate">30 Mei 2026</span></div>
+          <div class="info-row"><span class="label">Waktu Berangkat</span><span class="value" id="sDep">07:30</span></div>
+          <div class="info-row"><span class="label">Waktu Tiba</span><span class="value" id="sArr">09:45</span></div>
+          <div class="info-row"><span class="label">Nomor Penerbangan</span><span class="value" id="sNum">WAT 201</span></div>
+          <div class="info-row"><span class="label">Kelas</span><span class="value" id="sClass">Ekonomi</span></div>
+          <div class="info-row"><span class="label">Kursi</span><span class="value" id="sSeat">14A</span></div>
+          <div class="info-row"><span class="label">Pesawat</span><span class="value">Airbus A321neo</span></div>
+        </div>
+
+        <!-- Add-ons -->
+        <div class="summary-card">
+          <div class="summary-title"><div class="icon">⭐</div>Layanan Tambahan</div>
+          <div class="addons" id="addonList">
+            <div class="addon-item" onclick="toggleAddon(this,150000)">
+              <div class="addon-left">
+                <span class="addon-emoji">🧳</span>
+                <div><div class="addon-name">Bagasi Tambahan 20kg</div><div class="addon-desc">Tambah jatah bagasi terdaftar</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 150.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,85000)">
+              <div class="addon-left">
+                <span class="addon-emoji">🍱</span>
+                <div><div class="addon-name">Pilihan Makanan Premium</div><div class="addon-desc">Hidangan pilihan eksklusif WAT</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 85.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,50000)">
+              <div class="addon-left">
+                <span class="addon-emoji">📶</span>
+                <div><div class="addon-name">Wi-Fi Penerbangan</div><div class="addon-desc">Internet 4G selama penerbangan</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 50.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,120000)">
+              <div class="addon-left">
+                <span class="addon-emoji">🛡️</span>
+                <div><div class="addon-name">Asuransi Perjalanan</div><div class="addon-desc">Perlindungan komprehensif</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 120.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,200000)">
+              <div class="addon-left">
+                <span class="addon-emoji">🚗</span>
+                <div><div class="addon-name">Transfer Bandara</div><div class="addon-desc">Antar-jemput dari/ke hotel</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 200.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,75000)">
+              <div class="addon-left">
+                <span class="addon-emoji">💺</span>
+                <div><div class="addon-name">Fast Track Check-in</div><div class="addon-desc">Antrian prioritas & check-in cepat</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="addon-price">+Rp 75.000</span>
+                <div class="addon-check">✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Card -->
+      <div>
+        <div class="summary-card" style="position:sticky;top:100px">
+          <div class="summary-title"><div class="icon">💳</div>Rincian Harga</div>
+          <div class="price-breakdown">
+            <div class="info-row"><span class="label">Tiket Penerbangan</span><span class="value" id="basePrice">Rp 1.250.000</span></div>
+            <div class="info-row"><span class="label">Pajak & Biaya</span><span class="value" id="taxPrice">Rp 187.500</span></div>
+            <div class="info-row" id="addonPriceRow" style="display:none"><span class="label">Layanan Tambahan</span><span class="value" id="addonTotalDisplay">Rp 0</span></div>
+            <div class="total-row">
+              <span class="label">Total Bayar</span>
+              <span class="value" id="totalPrice">Rp 1.437.500</span>
+            </div>
+          </div>
+          <div style="margin-bottom:16px;padding:12px;background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.2);border-radius:8px">
+            <div style="font-size:12px;color:#4ade80">💚 Kamu hemat Rp 340.000 vs harga normal!</div>
+          </div>
+          <div style="margin-bottom:16px">
+            <label style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px">Kode Promo</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="promoInput" placeholder="Masukkan kode" style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,100,0,0.15);border-radius:8px;padding:10px 14px;color:var(--text);font-family:Outfit,sans-serif;font-size:14px;outline:none">
+              <button onclick="applyPromo()" style="padding:10px 16px;background:rgba(255,85,0,0.1);border:1px solid rgba(255,85,0,0.3);border-radius:8px;color:var(--orange);font-family:Outfit,sans-serif;font-size:14px;cursor:pointer">Pakai</button>
+            </div>
+            <div id="promoMsg" style="font-size:12px;margin-top:6px"></div>
+          </div>
+          <div style="margin-bottom:20px">
+            <label style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px">Metode Pembayaran</label>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="radio-opt" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,100,0,0.15);border-radius:8px">
+                <input type="radio" name="pay" value="transfer" checked>
+                <div class="radio-dot"></div>
+                <span>🏦 Transfer Bank</span>
+              </label>
+              <label class="radio-opt" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,100,0,0.15);border-radius:8px">
+                <input type="radio" name="pay" value="cc">
+                <div class="radio-dot"></div>
+                <span>💳 Kartu Kredit/Debit</span>
+              </label>
+              <label class="radio-opt" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,100,0,0.15);border-radius:8px">
+                <input type="radio" name="pay" value="ewallet">
+                <div class="radio-dot"></div>
+                <span>📱 GoPay / OVO / DANA</span>
+              </label>
+              <label class="radio-opt" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,100,0,0.15);border-radius:8px">
+                <input type="radio" name="pay" value="paylater">
+                <div class="radio-dot"></div>
+                <span>⏳ Cicilan 0%</span>
+              </label>
+            </div>
+          </div>
+          <button class="pay-btn" onclick="processPayment()">
+            🔒 BAYAR SEKARANG
+          </button>
+          <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px">
+            🔐 Pembayaran aman & terenkripsi SSL
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS PAGE ===== -->
+<div class="success-page" id="successPage">
+  <div class="check-wrap">
+    <div class="ring"></div><div class="ring2"></div>
+    <div class="check-circle">
+      <svg class="check-svg" viewBox="0 0 50 50">
+        <polyline class="check-path" points="10,27 20,38 40,15"/>
+      </svg>
+    </div>
+  </div>
+  <div class="success-title">Pemesanan Berhasil!</div>
+  <p class="success-sub">Tiket Anda telah dikonfirmasi. Selamat terbang bersama WAT ✈</p>
+
+  <div class="ticket" id="ticket">
+    <div class="ticket-header">
+      <div class="airline">
+        <div class="name">WAT ✈</div>
+        <div class="full">WORLDWIDE ASIA TRANSIT</div>
+      </div>
+      <div style="text-align:right;color:rgba(255,255,255,0.9)">
+        <div style="font-size:12px;opacity:0.8">E-TICKET</div>
+        <div style="font-family:Rajdhani,sans-serif;font-size:18px;font-weight:700">BOARDING PASS</div>
+      </div>
+    </div>
+    <div class="ticket-body">
+      <div class="ticket-route">
+        <div class="t-city">
+          <div class="code" id="tFrom">CGK</div>
+          <div class="name">Jakarta</div>
+        </div>
+        <div class="t-middle">
+          <span class="plane">✈</span>
+          <div class="t-line-ticket" style="height:1px;background:linear-gradient(90deg,#FF5500,#CC0000);margin:6px 0"></div>
+          <div style="font-size:11px;color:#888" id="tDuration">2j 15m</div>
+        </div>
+        <div class="t-city" style="text-align:right">
+          <div class="code" id="tTo">SIN</div>
+          <div class="name" style="text-align:right">Singapore</div>
+        </div>
+      </div>
+      <div class="ticket-info">
+        <div class="t-info-item">
+          <div class="t-label">Tanggal</div>
+          <div class="t-value" id="tDate">30 MEI</div>
+        </div>
+        <div class="t-info-item">
+          <div class="t-label">Berangkat</div>
+          <div class="t-value" id="tDep">07:30</div>
+        </div>
+        <div class="t-info-item">
+          <div class="t-label">Kursi</div>
+          <div class="t-value" id="tSeat">14A</div>
+        </div>
+        <div class="t-info-item">
+          <div class="t-label">Kelas</div>
+          <div class="t-value" id="tClass">EKONOMI</div>
+        </div>
+      </div>
+      <div class="ticket-cut">
+        <div class="cut-circle"></div>
+        <div class="cut-line"></div>
+        <div class="cut-circle"></div>
+      </div>
+      <div class="ticket-footer">
+        <div class="barcode" id="barcode"></div>
+        <div>
+          <div class="t-info-item" style="text-align:right;margin-bottom:8px">
+            <div class="t-label">No. Penerbangan</div>
+            <div class="t-value" id="tFlight">WAT 201</div>
+          </div>
+          <div class="booking-ref">
+            <div class="ref-label">Kode Booking</div>
+            <div class="ref-num" id="tRef">WAT-XXXX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="book-again-btn" onclick="bookAgain()">← Pesan Penerbangan Lain</button>
+</div>
+
+<script>
+// ── State ──
+const state = {
+  from:'CGK', to:'SIN', depDate:'', retDate:'',
+  adults:1, children:0, infants:0,
+  cabinClass:'Ekonomi', tripType:'roundtrip',
+  selectedFlight: null,
+  selectedSeat: null,
+  basePrice: 0, addonTotal: 0,
+  promoDiscount: 0,
+  bookingRef: ''
+};
+
+// Init date
+const today = new Date();
+const todayStr = today.toISOString().split('T')[0];
+document.getElementById('depDate').value = todayStr;
+const retD = new Date(today); retD.setDate(retD.getDate()+7);
+document.getElementById('retDate').value = retD.toISOString().split('T')[0];
+
+// ── Flights data ──
+const flights = [
+  { id:1, num:'WAT 201', dep:'07:30', arr:'09:45', dur:'2j 15m', stops:'Langsung', price:1250000, seats:12, tags:['direct','free-bag','meal','wifi'] },
+  { id:2, num:'WAT 305', dep:'10:15', arr:'12:30', dur:'2j 15m', stops:'Langsung', price:980000, seats:4, tags:['direct','refund'] },
+  { id:3, num:'WAT 412', dep:'13:45', arr:'16:45', dur:'3j 00m', stops:'1 Transit (KUL)', price:750000, seats:28, tags:['meal'] },
+  { id:4, num:'WAT 518', dep:'17:20', arr:'19:35', dur:'2j 15m', stops:'Langsung', price:1450000, seats:6, tags:['direct','free-bag','meal','wifi','refund'] },
+  { id:5, num:'WAT 622', dep:'21:00', arr:'23:15', dur:'2j 15m', stops:'Langsung', price:890000, seats:19, tags:['direct'] },
+];
+
+// ── UI helpers ──
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tripChange(r) { state.tripType=r.value; document.getElementById('retDateField').style.opacity=r.value==='oneway'?'0.3':'1'; }
+function swapCities() {
+  const f=document.getElementById('fromCity'), t=document.getElementById('toCity');
+  [f.value,t.value]=[t.value,f.value];
+}
+function changePax(type,delta) {
+  const map={adult:'adults',child:'children',infant:'infants'};
+  const key=map[type];
+  state[key]=Math.max(0,Math.min(9,state[key]+delta));
+  if(state.adults<1) state.adults=1;
+  document.getElementById(type+'Num').textContent=state[type==='adult'?'adults':type==='child'?'children':'infants'];
+}
+function selectClass(btn,cls) {
+  document.querySelectorAll('.class-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); state.cabinClass=cls;
+}
+function fmt(n) { return 'Rp '+n.toLocaleString('id-ID'); }
+
+// ── Search ──
+function searchFlights() {
+  state.from=document.getElementById('fromCity').value;
+  state.to=document.getElementById('toCity').value;
+  state.depDate=document.getElementById('depDate').value;
+  if(state.from===state.to){ alert('Kota asal dan tujuan tidak boleh sama!'); return; }
+
+  const cityName={CGK:'Jakarta',SUB:'Surabaya',DPS:'Bali',MES:'Medan',SIN:'Singapura',KUL:'Kuala Lumpur',BKK:'Bangkok',HKG:'Hong Kong',ICN:'Seoul',NRT:'Tokyo'};
+  document.getElementById('rFrom').textContent=state.from;
+  document.getElementById('rTo').textContent=state.to;
+  const d=new Date(state.depDate);
+  document.getElementById('rDate').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('rPax').textContent=state.adults+' Dewasa · '+state.cabinClass;
+
+  // render flights
+  const cont=document.getElementById('flightList');
+  cont.innerHTML='';
+  flights.forEach(f=>{
+    const tagHtml=f.tags.map(t=>{
+      const m={direct:'Langsung','free-bag':'Bagasi Gratis',meal:'Makan',wifi:'Wi-Fi',refund:'Refundable'};
+      const c={'direct':'direct','free-bag':'free-bag','meal':'meal','wifi':'wifi','refund':'refund'};
+      return `<span class="tag ${c[t]}">${m[t]}</span>`;
+    }).join('');
+    const card=document.createElement('div');
+    card.className='flight-card';
+    card.innerHTML=`
+      <div class="flight-top">
+        <div class="airline-info"><div class="airline-dot">WAT</div><div><div style="font-size:14px;font-weight:600">${f.num}</div><div class="flight-num">Airbus A321neo</div></div></div>
+        <div class="flight-route">
+          <div class="route-city"><div class="time">${f.dep}</div><div class="code">${state.from}</div></div>
+          <div class="route-line"><div class="duration">${f.dur}</div><div class="line"></div><div class="stop">${f.stops}</div></div>
+          <div class="route-city"><div class="time">${f.arr}</div><div class="code">${state.to}</div></div>
+        </div>
+        <div class="flight-price"><div class="amount">${fmt(f.price)}</div><div class="per">/ penumpang</div><div class="seat">🪑 ${f.seats} kursi tersisa</div></div>
+      </div>
+      <div class="flight-tags">${tagHtml}</div>`;
+    card.onclick=()=>selectFlight(card,f);
+    cont.appendChild(card);
+  });
+  document.getElementById('continueBtn').style.display='none';
+  goPage('results');
+}
+
+let selectedFlightEl=null;
+function selectFlight(el,f) {
+  if(selectedFlightEl) selectedFlightEl.classList.remove('selected');
+  el.classList.add('selected'); selectedFlightEl=el;
+  state.selectedFlight=f; state.basePrice=f.price;
+  document.getElementById('continueBtn').style.display='block';
+}
+
+// ── Seat Map ──
+const TAKEN=['1A','1C','2B','2F','3A','4C','4D','5B','5F','6A','6C','7B','7F','8D','8E','9A','10C','11B','11F','12A','12D','13C','14B','15F','16A','17D','18E','19B','20F','21A'];
+let mySeats=[];
+
+function buildSeatMap() {
+  const mp=document.getElementById('seatMap');
+  const rows=22; const bizRows=3;
+  let html=`<div class="plane-nose">✈</div>`;
+  html+=`<div class="cabin-label">Kelas Bisnis (Baris 1–3)</div>`;
+  // Letters header
+  html+=`<div class="seat-letters"><div class="seat-letter">A</div><div class="seat-letter">C</div><div class="aisle"></div><div class="seat-letter">D</div><div class="seat-letter">F</div></div>`;
+  for(let r=1;r<=rows;r++){
+    if(r===bizRows+1) html+=`<div style="height:16px"></div><div class="cabin-label" style="margin-bottom:12px">Kelas Ekonomi (Baris 4–22)</div>`;
+    html+=`<div class="seat-row"><div class="row-num">${r}</div>`;
+    ['A','C'].forEach(l=>{
+      const id=r+l, biz=r<=bizRows;
+      const tk=TAKEN.includes(id);
+      html+=`<div class="seat ${tk?'taken':'avail'}${biz?' biz':''}" id="s${id}" onclick="${tk?'':'clickSeat(\''+id+'\')'}">${tk?'✕':id}</div>`;
+    });
+    html+=`<div class="aisle"></div>`;
+    ['D','F'].forEach(l=>{
+      const id=r+l, biz=r<=bizRows;
+      const tk=TAKEN.includes(id);
+      html+=`<div class="seat ${tk?'taken':'avail'}${biz?' biz':''}" id="s${id}" onclick="${tk?'':'clickSeat(\''+id+'\')'}">${tk?'✕':id}</div>`;
+    });
+    html+=`</div>`;
+  }
+  mp.innerHTML=html;
+}
+
+function clickSeat(id) {
+  const idx=mySeats.indexOf(id);
+  const needed=state.adults+(state.children||0);
+  if(idx>-1){
+    mySeats.splice(idx,1);
+    document.getElementById('s'+id).classList.remove('selected');
+    document.getElementById('s'+id).classList.add('avail');
+    document.getElementById('s'+id).textContent=id;
+  } else {
+    if(mySeats.length>=needed){ const old=mySeats.shift(); const el=document.getElementById('s'+old); if(el){el.classList.remove('selected');el.classList.add('avail');el.textContent=old;} }
+    mySeats.push(id);
+    const el=document.getElementById('s'+id);
+    el.classList.remove('avail'); el.classList.add('selected'); el.textContent='✓';
+  }
+  document.getElementById('selectedSeatDisplay').textContent=mySeats.length?mySeats.join(', '):'Belum dipilih';
+  state.selectedSeat=mySeats[0]||null;
+}
+
+// ── Summary ──
+function goSummary() {
+  if(!state.selectedSeat){ alert('Pilih kursi terlebih dahulu!'); return; }
+  const f=state.selectedFlight;
+  document.getElementById('sRute').textContent=state.from+' → '+state.to;
+  document.getElementById('sDate').textContent=new Date(state.depDate).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('sDep').textContent=f.dep;
+  document.getElementById('sArr').textContent=f.arr;
+  document.getElementById('sNum').textContent=f.num;
+  document.getElementById('sClass').textContent=state.cabinClass;
+  document.getElementById('sSeat').textContent=mySeats.join(', ');
+  updatePriceDisplay();
+  goPage('summary');
+}
+
+let addonChecked=new Map();
+function toggleAddon(el,price) {
+  el.classList.toggle('checked');
+  if(el.classList.contains('checked')) addonChecked.set(el,price);
+  else addonChecked.delete(el);
+  state.addonTotal=[...addonChecked.values()].reduce((a,b)=>a+b,0);
+  updatePriceDisplay();
+}
+function updatePriceDisplay() {
+  const base=state.basePrice*state.adults;
+  const tax=Math.round(base*0.15);
+  const total=base+tax+state.addonTotal-state.promoDiscount;
+  document.getElementById('basePrice').textContent=fmt(base);
+  document.getElementById('taxPrice').textContent=fmt(tax);
+  if(state.addonTotal>0){
+    document.getElementById('addonPriceRow').style.display='flex';
+    document.getElementById('addonTotalDisplay').textContent=fmt(state.addonTotal);
+  } else { document.getElementById('addonPriceRow').style.display='none'; }
+  document.getElementById('totalPrice').textContent=fmt(total);
+}
+
+function applyPromo() {
+  const code=document.getElementById('promoInput').value.trim().toUpperCase();
+  const promos={WAT10:0.1,ASIA20:0.2,TERBANG50:50000};
+  const msg=document.getElementById('promoMsg');
+  if(promos[code]!==undefined){
+    const base=state.basePrice*state.adults;
+    state.promoDiscount=promos[code]<1?Math.round(base*promos[code]):promos[code];
+    msg.style.color='#4ade80'; msg.textContent='✓ Promo berhasil! Hemat '+fmt(state.promoDiscount);
+    updatePriceDisplay();
+  } else { msg.style.color='#f87171'; msg.textContent='✗ Kode promo tidak valid'; state.promoDiscount=0; updatePriceDisplay(); }
+}
+
+// ── Payment ──
+function processPayment() {
+  const ref='WAT-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  state.bookingRef=ref;
+  fillTicket(ref);
+  launchSuccess();
+}
+
+function fillTicket(ref) {
+  const f=state.selectedFlight;
+  const cityCode={CGK:'CGK',SUB:'SUB',DPS:'DPS',MES:'MES',SIN:'SIN',KUL:'KUL',BKK:'BKK',HKG:'HKG',ICN:'ICN',NRT:'NRT'};
+  document.getElementById('tFrom').textContent=state.from;
+  document.getElementById('tTo').textContent=state.to;
+  document.getElementById('tDate').textContent=new Date(state.depDate).toLocaleDateString('id-ID',{day:'numeric',month:'short'}).toUpperCase();
+  document.getElementById('tDep').textContent=f.dep;
+  document.getElementById('tDuration').textContent=f.dur;
+  document.getElementById('tSeat').textContent=mySeats[0];
+  document.getElementById('tClass').textContent=state.cabinClass.toUpperCase();
+  document.getElementById('tFlight').textContent=f.num;
+  document.getElementById('tRef').textContent=ref;
+  // barcode
+  const bc=document.getElementById('barcode'); bc.innerHTML='';
+  for(let i=0;i<40;i++){
+    const h=Math.floor(Math.random()*40)+20;
+    const b=document.createElement('div');
+    b.className='bar'; b.style.height=h+'px';
+    bc.appendChild(b);
+  }
+}
+
+function launchSuccess() {
+  const sp=document.getElementById('successPage');
+  sp.classList.add('show');
+  spawnConfetti();
+}
+
+function spawnConfetti() {
+  const wrap=document.getElementById('confettiWrap'); wrap.innerHTML='';
+  const colors=['#FF5500','#CC0000','#FFB347','#fff','#FF7733','#FFD700'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');
+    c.className='conf';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.width=(Math.random()*10+5)+'px';
+    c.style.height=(Math.random()*10+5)+'px';
+    c.style.animationDuration=(Math.random()*2+2)+'s';
+    c.style.animationDelay=(Math.random()*1.5)+'s';
+    c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    wrap.appendChild(c);
+  }
+  setTimeout(()=>wrap.innerHTML='',5000);
+}
+
+function bookAgain() {
+  document.getElementById('successPage').classList.remove('show');
+  mySeats=[]; addonChecked=new Map(); state.addonTotal=0; state.promoDiscount=0;
+  document.querySelectorAll('.addon-item').forEach(el=>el.classList.remove('checked'));
+  goPage('search'); window.scrollTo({top:0});
+}
+
+// Build seat map when going to seats page
+const origGoPage=goPage;
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(id==='seats') {
+    buildSeatMap();
+    if(state.selectedFlight) document.getElementById('seatSubtitle').textContent=state.selectedFlight.num+' · '+state.from+' → '+state.to+' · Airbus A321neo';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
